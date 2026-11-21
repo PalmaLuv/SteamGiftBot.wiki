@@ -22,14 +22,39 @@ keeps only recent messages.
 
 ## What the farm sends
 
-| Event | When |
-| --- | --- |
-| 🎉 a win | as soon as the farm notices it |
-| the session is no longer valid | the site is stopped; you need to [reconnect](Connecting-Sites-EN) |
-| the site is stopped | the site answered in a way that makes continuing impossible (for example, the account is banned from giveaways) |
-| claimed a free game | GOG |
-| the key activation result | after "Activate in ASF" («Активировать в ASF») or auto-activation |
-| the daily summary | every day at the chosen hour, if enabled |
+Messages are laid out like the project page and the panel: an icon and a
+title in capitals, the site's code (SG, IG, OP, GOG), the point in bold,
+figures in a monospace table, and buttons that open the right page of the
+panel or the site. The language is the one chosen in the panel.
+
+```
+🎉 WIN · SG SteamGifts
+Hollow Knight
+Get the key and mark it as received in the panel: SteamGifts requires it.
+[ Get key ] [ Wins ]
+```
+
+| Title | When | Buttons |
+| --- | --- | --- |
+| 🎉 WIN | the farm noticed a win (SteamGifts, OpiumPulses) | Get key, Wins |
+| 🔑 SIGN-IN NEEDED | the site stopped accepting the cookie; the site is stopped | Reconnect |
+| ⛔ SITE STOPPED | the farm cannot go on (no cookie, account banned, settings error) | Open the site |
+| ⚠️ NOT WORKING | the site could not be reached for about an hour | Log |
+| ✅ WORKING AGAIN | the first successful run after such an outage | — |
+| 🎁 FREE | free games claimed (GOG, Steam, itch.io), one message per run | Site |
+| ✅ KEY ACTIVATED / ⏳ WILL RETRY LATER / ⚠️ KEY REJECTED | the ASF activation result | Wins |
+| 📊 DAILY SUMMARY | every day at the chosen hour | Open the panel, Wins |
+
+Command replies look the same: `/status` is a table of sites with state
+icons, `/preview` is "PREVIEW" with the list of giveaways, `/wins` lists the
+unmarked wins.
+
+If Telegram refuses a button that links to a home address, the message still
+arrives, with the links written out under it.
+
+A single network blip does not send anything: the farm quietly tries again
+(after 1, 2 and 5 minutes when the site could not be reached at all, then every
+15 minutes) and only writes when the outage lasts about an hour.
 
 The "Send notifications" («Присылать уведомления») switch turns messages off
 without erasing the token.
