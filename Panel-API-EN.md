@@ -31,7 +31,7 @@ Rules:
 | --- | --- |
 | `/api/session` | `{signedIn, hasPassword}`; works without signing in |
 | `/api/status` | `{platforms: [site snapshot…], wins: [unmarked wins], profiles: [{id, name, asfBot, main}], time}`; each site has `profile`, the profile id |
-| `/api/summary?days=30` | per-day series for the chart: `{days: [...], sites: [{key, title, unit, today, spentToday, entered, spent, wins, winsWeek, entries[], spentByDay[], winsByDay[]}]}` |
+| `/api/summary?days=30` | per-day series for the chart: `{days: [...], sites: [{key, title, unit, today, spentToday, entered, spent, wins, winsWeek, entries[], spentByDay[], winsByDay[], importedByDay[], luck}]}`; `luck` is `null` for free sites and before the first entry, else `{entries, known, unknown, forecast, expected, wins, spent, perWin, avgCost, since}` |
 | `/api/history?kind=entries&site=&q=&page=1&per=50` | `{rows, total, page, pages}`; `kind` is `entries` or `wins` |
 | `/api/history.csv?kind=entries&site=&q=` | the same selection as CSV |
 | `/api/farm/settings` | `{schema, values, info: {zones, panelURLs, startedAt, now, zone}}` |
@@ -82,7 +82,7 @@ a number: `steamgifts-2`, `indiegala-3`.
 
 | Action | Body | What it does |
 | --- | --- | --- |
-| `start`, `stop`, `restart` | — | start, stop, restart |
+| `start`, `stop`, `restart` | — | start, stop, restart. If the site is still stopping, `start` and `restart` start it as soon as it has stopped and answer `{started: true}` |
 | `run-now` | — | a run right now, ignoring the pause and working hours |
 | `autostart` | `{value: true}` | whether to start together with the farm |
 | `settings` | `{values, autostart?, connect?}` | save settings; secrets passed empty are left unchanged |

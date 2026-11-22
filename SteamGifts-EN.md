@@ -164,6 +164,13 @@ not fit:
 - **"Keep balance above" at 30–50** leaves a reserve of points for entering by
   hand.
 
+**When changes take effect.** SteamGifts reads its settings when it starts,
+so after a save, a preset or a game added to a list a running site restarts
+by itself. If it is waiting for the site to answer at that moment, the new
+start waits until that request is over: the site is not left stopped.
+"Stop" («Стоп») pressed meanwhile answers at once and cancels the restart,
+and a stopped site stays stopped after a save.
+
 ## Wins
 
 The farm checks the [won giveaways](https://www.steamgifts.com/giveaways/won)
@@ -174,11 +181,49 @@ message arrives on Telegram.
 button on the won page. Unmarked and unactivated keys can earn you a warning
 or a ban. Therefore:
 
-- the daily Telegram summary reminds you about wins that are not marked yet;
+- the daily Telegram summary reminds you about wins that are not marked yet,
+  and about wins whose key is not activated yet;
+- when the giveaway's creator has sent the key and SteamGifts shows it on the
+  won page, the farm puts the key on the win itself (see below);
 - the **"Mark as received on the site"** setting clicks that button itself
   when you mark a win in the panel. It is experimental and off by default:
   SteamGifts does not document this request anywhere. The result shows up in
   the SteamGifts log.
+
+### The key from the won page
+
+Unactivated wins are what SteamGifts bans for most often. So every time the
+farm checks the won page (its first page, the same one it reads for new
+wins), it looks for a key there:
+
+- a Steam key (`AAAAA-BBBBB-CCCCC`, several of them for a bundle) or a gift
+  link in the key box is saved on the win in [Wins](Wins-and-Keys-EN); the
+  log says "Key for «…» taken from the SteamGifts won page" («Ключ к «…» взят
+  со страницы выигрышей SteamGifts»);
+- a link shown in the key box counts only when it looks like a gift or
+  redeem link (`/gift`, `/redeem`, `/claim`, `key=`...): a shop's game page or
+  the creator's site there is not taken. A link behind the copy button is
+  taken as it is;
+- outside the key box, a key is taken from the row's text only as Steam
+  prints it: capitals and digits in groups of five, with at least one digit.
+  Words like `rogue-lite-deck` are not keys;
+- if "Activate won keys immediately" («Активировать выигранные ключи сразу») is on
+  in the [farm settings](Farm-Settings-EN), a Steam key goes to ASF at once
+  and the result arrives on Telegram. Otherwise a 🔑 KEY RECEIVED message
+  arrives (it never shows the key itself), with an "Activate in ASF" button
+  when Telegram commands are on;
+- a key the win already has (pasted by hand or found earlier) is never
+  replaced. A win with the "Activated" status is left alone, and so are the
+  wins brought over from the command-line bot's logs: you dealt with those,
+  and the summary does not remind about them;
+- the first read after the farm is upgraded only stores the keys it finds: no
+  messages and nothing sent to ASF, even with automatic activation on;
+- the farm presses nothing on the site: if the key is hidden behind the
+  "View Key" button, it is not on the page and nothing happens. Reveal the key
+  on the site yourself and the farm picks it up on the next check. Other codes
+  (not Steam keys and not links) are pasted by hand;
+- if the page does not look the way the farm expects, keys are simply not
+  read and everything else works as usual.
 
 ## Log messages
 
@@ -188,7 +233,7 @@ messages are in English:
 | Message | What it means |
 | --- | --- |
 | `Getting games from page N` | the farm is paging through page N |
-| `One more game X` | the farm entered giveaway X |
+| `One more game X` | the farm entered giveaway X. The entry goes into the history with its cost, participants and link from the site's answer, not from this line |
 | `Skipping X: not enough points` | not enough points for this giveaway |
 | `Not enough points: 13, need at least 30. Waiting 15 min.` (`Мало поинтов: 13, нужно минимум 30. Жду 15 мин.`) | the balance is below the minimum; the farm waits |
 | `Looked through 10 pages, not going further this run.` (`Просмотрено 10 стр., дальше в этом проходе не иду.`) | the "Pages per run" limit was reached |

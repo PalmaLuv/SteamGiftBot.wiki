@@ -38,13 +38,18 @@ Get the key and mark it as received in the panel: SteamGifts requires it.
 | --- | --- | --- |
 | 🎉 WIN | the farm noticed a win (SteamGifts, IndieGala, OpiumPulses) | Get key, Wins |
 | 🔑 SIGN-IN NEEDED | the site stopped accepting the cookie; the site is stopped | Reconnect |
+| 🔑 COOKIE EXPIRES SOON | the IndieGala or OpiumPulses sign-in cookie expires in 3 days; one message per expiry date | Reconnect |
 | ⛔ SITE STOPPED | the farm cannot go on (no cookie, account banned, settings error) | Open the site |
 | ⚠️ NOT WORKING | the site could not be reached for about an hour | Log |
 | ✅ WORKING AGAIN | the first successful run after such an outage | — |
 | ⚠️ NO ENTRIES | a giveaway site went a day (and at least 6 runs) without entering anything; one message until it enters again | Preview, Settings |
 | 🎁 FREE | free games claimed (GOG, Steam, itch.io), one message per run | Site |
+| 🔑 KEY RECEIVED | the farm found a win's key on the SteamGifts won page, and it does not go to ASF at once | Wins |
 | ✅ KEY ACTIVATED / ⏳ WILL RETRY LATER / ⚠️ KEY REJECTED | the ASF activation result | Wins |
 | 📊 DAILY SUMMARY | every day at the chosen hour | Open the panel, Wins |
+
+With [commands](#commands) on, a win also gets "Key received" and
+"Activate in ASF" buttons; see [Buttons under a win](#buttons-under-a-win).
 
 Command replies look the same: `/status` is a table of sites with state
 icons, `/preview` is "PREVIEW" with the list of giveaways, `/wins` lists the
@@ -63,9 +68,16 @@ without erasing the token.
 ### Daily summary
 
 For each site: entries and spending in 24 hours, balance, wins and the last
-error, and at the end the total number of wins. If there are unmarked wins,
+error, and at the end the total number of wins. For SteamGifts, IndieGala
+and OpiumPulses a luck line follows: "🍀 IG за историю: выигрышей 1,
+ожидалось ≈0.5 · 10 iS за выигрыш · вход в среднем 5 iS" (wins over the kept
+history, the wins expected, the currency per win and the average entry cost),
+the same as "Luck against expectation" on the panel's Overview
+([Web panel](Web-Panel-EN)). If there are unmarked wins,
 the summary includes a reminder: SteamGifts requires you to mark received
-ones. The sending time is chosen in the "Summary hour" («Час отправки
+ones. Wins whose key is not activated yet get a line of their own, "🔑 Key in
+hand but not activated" («🔑 Ключ есть, но не активирован»): SteamGifts bans
+for those most often. The sending time is chosen in the "Summary hour" («Час отправки
 сводки») list and follows the farm's time zone. The "Send summary now"
 («Прислать сводку сейчас») button sends it right away.
 
@@ -98,6 +110,39 @@ Steam games). Site names: `steamgifts`, `indiegala`, `opiumpulses`,
   from other chats.
 - Commands sent while the farm was off are skipped at startup rather than
   executed after the fact.
+- The farm never takes keys or cookies through Telegram: they are pasted in
+  the panel only.
+
+### Buttons under a win
+
+With commands on, the "🎉 WIN" message (SteamGifts, IndieGala, OpiumPulses)
+gets buttons the farm carries out itself:
+
+```
+🎉 WIN · IG IndieGala
+Pirate Guy 2 New Land
+The key is saved in the panel's Wins section.
+[ Activate in ASF ] [ Key received ]
+[ Wins ] [ IndieGala library ]
+```
+
+| Button | When it is there | What it does |
+| --- | --- | --- |
+| Activate in ASF («Активировать в ASF») | the win has a Steam key (IndieGala for now), ASF is set up (an IPC password is given, `~/asf/config/ASF.json` exists, another address is set or free Steam games are connected) and "Activate won keys immediately" is off | the same as the button in the Wins section: the key goes to ASF and the result comes as a separate "KEY ACTIVATED" (or similar) message |
+| Key received («Ключ получен») | always | sets the win's status to "Key received"; for SteamGifts with "Mark as received on the site" on, the mark goes to the site too |
+
+A pressed button with nothing left to do disappears: "Key received" once the
+win is marked, both once the key is activated. Links stay.
+
+- The buttons work only in the farm's chat; a press in another chat does
+  nothing.
+- A button carries neither the game's name nor the key, only a short random
+  id of the win. It is kept with the win, so the buttons keep working after
+  the farm restarts. If the win has already left the history, the bot answers
+  that the button is out of date.
+- Presses made while the farm was off are skipped, like commands.
+- Without commands, win messages stay as before, with link buttons only:
+  nobody would be there to take a press.
 
 ## If it does not work
 
