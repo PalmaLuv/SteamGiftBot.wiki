@@ -6,7 +6,7 @@ screen. The data refreshes every 3 seconds.
 
 ## Overview
 
-![Overview](https://raw.githubusercontent.com/PalmaLuv/SteamGiftBot/botfarm/docs/images/overview.png)
+![Overview](https://raw.githubusercontent.com/PalmaLuv/SteamGiftBot/main/docs/images/overview.png)
 
 - **New wins (Новые выигрыши)**: banners with the "Get key" («Забрать ключ»),
   "Key received" («Ключ получен») and "Activated" («Активирован») buttons. Up
@@ -57,7 +57,7 @@ screen. The data refreshes every 3 seconds.
 
 ## Sites
 
-![Sites](https://raw.githubusercontent.com/PalmaLuv/SteamGiftBot/botfarm/docs/images/sites.png)
+![Sites](https://raw.githubusercontent.com/PalmaLuv/SteamGiftBot/main/docs/images/sites.png)
 
 Connected sites are at the top, and the "Add site" («Добавить площадку»)
 catalogue is below them. Every connected site has its own page with four
@@ -72,7 +72,7 @@ tabs:
 
 ### Preview
 
-![Preview](https://raw.githubusercontent.com/PalmaLuv/SteamGiftBot/botfarm/docs/images/preview.png)
+![Preview](https://raw.githubusercontent.com/PalmaLuv/SteamGiftBot/main/docs/images/preview.png)
 
 The trial run checks all current giveaways against the same rules as a real
 run: filters, balance, reserve, daily limits. It shows which giveaways the

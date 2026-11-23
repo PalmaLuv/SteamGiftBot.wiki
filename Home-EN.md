@@ -6,7 +6,7 @@ SteamGiftBot enters game giveaways on its own and messages you on Telegram
 when you win something. This wiki covers everything from installation to
 adding your own site to the farm.
 
-![Farm overview](https://raw.githubusercontent.com/PalmaLuv/SteamGiftBot/botfarm/docs/images/overview.png)
+![Farm overview](https://raw.githubusercontent.com/PalmaLuv/SteamGiftBot/main/docs/images/overview.png)
 
 ## Getting started
 
@@ -52,4 +52,4 @@ Only need SteamGifts and no server? Then read
 - **Reference:** [Troubleshooting](Troubleshooting-EN) · [Panel API](Panel-API-EN) ·
   [Development](Development-EN)
 
-The [README](https://github.com/PalmaLuv/SteamGiftBot/blob/botfarm/README.md) also has English documentation.
+The [README](https://github.com/PalmaLuv/SteamGiftBot/blob/main/README.md) also has English documentation.

@@ -7,7 +7,7 @@ signed in. You copy them from your browser once.
 The exception is [Free Steam games](Free-Steam-Games-EN): that site works
 through ArchiSteamFarm and needs no cookies.
 
-![Connection wizard](https://raw.githubusercontent.com/PalmaLuv/SteamGiftBot/botfarm/docs/images/connect.png)
+![Connection wizard](https://raw.githubusercontent.com/PalmaLuv/SteamGiftBot/main/docs/images/connect.png)
 
 ## What it looks like in the panel
 

@@ -4,7 +4,7 @@ The panel is an ordinary website. You can open it in your phone's browser and
 add it to the home screen: then it opens like an app, in its own window,
 without the address bar, with the farm's icon.
 
-![Panel on a phone](https://raw.githubusercontent.com/PalmaLuv/SteamGiftBot/botfarm/docs/images/mobile.png)
+![Panel on a phone](https://raw.githubusercontent.com/PalmaLuv/SteamGiftBot/main/docs/images/mobile.png)
 
 The panel addresses, "Copy" («Скопировать») buttons and these same
 instructions are also in the panel itself: **Settings → Panel on your phone

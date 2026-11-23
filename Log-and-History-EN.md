@@ -2,7 +2,7 @@
 
 The **Log (Журнал)** section has two tabs.
 
-![Log](https://raw.githubusercontent.com/PalmaLuv/SteamGiftBot/botfarm/docs/images/journal.png)
+![Log](https://raw.githubusercontent.com/PalmaLuv/SteamGiftBot/main/docs/images/journal.png)
 
 ## Activity log
 

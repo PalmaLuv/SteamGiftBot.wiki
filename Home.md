@@ -6,7 +6,7 @@ SteamGiftBot сам входит в раздачи игр и пишет в Teleg
 выиграли. Здесь собрано всё: от установки до того, как добавить в ферму свою
 площадку.
 
-![Обзор фермы](https://raw.githubusercontent.com/PalmaLuv/SteamGiftBot/botfarm/docs/images/overview.png)
+![Обзор фермы](https://raw.githubusercontent.com/PalmaLuv/SteamGiftBot/main/docs/images/overview.png)
 
 ## С чего начать
 
@@ -52,4 +52,4 @@ SteamGiftBot сам входит в раздачи игр и пишет в Teleg
 - **Справка:** [Частые проблемы](Частые-проблемы) · [API панели](API-панели) ·
   [Разработка](Разработка)
 
-English documentation is in the [README](https://github.com/PalmaLuv/SteamGiftBot/blob/botfarm/README.md).
+English documentation is in the [README](https://github.com/PalmaLuv/SteamGiftBot/blob/main/README.md).

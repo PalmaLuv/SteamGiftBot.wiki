@@ -4,7 +4,7 @@ The **Settings (Настройки)** section holds the settings of the whole fa
 The settings of individual sites are in the **Sites (Площадки)** section, on
 each site's page.
 
-![Settings](https://raw.githubusercontent.com/PalmaLuv/SteamGiftBot/botfarm/docs/images/settings.png)
+![Settings](https://raw.githubusercontent.com/PalmaLuv/SteamGiftBot/main/docs/images/settings.png)
 
 ## How the page is laid out
 

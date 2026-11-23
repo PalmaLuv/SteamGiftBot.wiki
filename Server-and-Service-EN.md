@@ -6,7 +6,7 @@ reboot, on Linux it is run as a systemd service.
 ## systemd service
 
 The repository contains a template,
-[`deploy/botfarm.service`](https://github.com/PalmaLuv/SteamGiftBot/blob/botfarm/deploy/botfarm.service).
+[`deploy/botfarm.service`](https://github.com/PalmaLuv/SteamGiftBot/blob/main/deploy/botfarm.service).
 
 1. Copy it next to the original under your own name. Git ignores
    `*.local.service` files, so your personal addresses and paths do not end up
@@ -83,7 +83,7 @@ seconds and mentions it in the log once.
 
 ## Backups
 
-[`scripts/backup-farm.sh`](https://github.com/PalmaLuv/SteamGiftBot/blob/botfarm/scripts/backup-farm.sh) packs `farm.json`,
+[`scripts/backup-farm.sh`](https://github.com/PalmaLuv/SteamGiftBot/blob/main/scripts/backup-farm.sh) packs `farm.json`,
 `config.ini` and the state files into `backups/botfarm-YYYYMMDD-HHMMSS.tar.gz`.
 The archives are readable only by the owner, and the last 14 are kept (the
 `KEEP` variable).

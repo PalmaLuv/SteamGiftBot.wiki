@@ -3,7 +3,7 @@
 The original SteamGiftBot: it works with SteamGifts only, with no panel and no
 server. It suits you if you need a single site or want the bot to run on a
 schedule on an ordinary computer. The full description in English is in the
-[README](https://github.com/PalmaLuv/SteamGiftBot/blob/botfarm/README.md#first-run).
+[README](https://github.com/PalmaLuv/SteamGiftBot/blob/main/README.md#first-run).
 
 ## First run
 
